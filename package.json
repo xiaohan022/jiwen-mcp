@@ -1,0 +1,11 @@
+{
+  "name": "jiwen-mcp",
+  "version": "1.0.0",
+  "description": "积温情绪引擎 MCP Server - 五轴连续状态驱动AI情绪",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "keywords": ["jiwen", "mcp", "emotion", "engine"],
+  "license": "MIT"
+}
