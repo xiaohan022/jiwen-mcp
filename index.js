@@ -6,7 +6,7 @@ const fs = require('fs');
 const path = require('path');
 const http = require('http');
 
-const PORT = parseInt(process.argv[2] || '3456', 10);
+const PORT = parseInt(process.env.PORT || process.argv[2] || '3456', 10);
 const STATE_FILE = process.env.JIWEN_STATE_FILE || path.join(process.cwd(), 'jiwen_state.json');
 const DATA_DIR = path.dirname(STATE_FILE);
 
