@@ -171,12 +171,12 @@ function callTool(name, args) {
 }
 
 function handleMCP(reqBody) {
-  if (!reqBody || !reqBody.method) return { error: { code: -32600, message: 'Invalid' } };
+  if (!reqBody || !reqBody.method) return { jsonrpc: '2.0', error: { code: -32600, message: 'Invalid' } };
   const { id, method, params } = reqBody;
-  if (method === 'initialize') return { id, result: { protocolVersion: '2024-11-05', capabilities: { tools: {} }, serverInfo: { name: 'jiwen-mcp', version: '1.0.0' } } };
-  if (method === 'tools/list') return { id, result: { tools: TOOL_DEFS } };
-  if (method === 'tools/call') { try { return { id, result: callTool(params?.name, params?.arguments || {}) }; } catch (e) { return { id, error: { code: -32603, message: e.message } }; } }
-  return { id, error: { code: -32601, message: `未知: ${method}` } };
+  if (method === 'initialize') return { jsonrpc: '2.0', id, result: { protocolVersion: '2024-11-05', capabilities: { tools: {} }, serverInfo: { name: 'jiwen-mcp', version: '1.0.0' } } };
+  if (method === 'tools/list') return { jsonrpc: '2.0', id, result: { tools: TOOL_DEFS } };
+  if (method === 'tools/call') { try { return { jsonrpc: '2.0', id, result: callTool(params?.name, params?.arguments || {}) }; } catch (e) { return { jsonrpc: '2.0', id, error: { code: -32603, message: e.message } }; } }
+  return { jsonrpc: '2.0', id, error: { code: -32601, message: `未知: ${method}` } };
 }
 
 const sseClients = new Set();
